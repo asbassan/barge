@@ -22,6 +22,7 @@ const (
 	InstrWORKDIR InstructionType = "WORKDIR"
 	InstrEXPOSE  InstructionType = "EXPOSE"
 	InstrARG     InstructionType = "ARG"
+	InstrLABEL   InstructionType = "LABEL"
 )
 
 // Instruction is a single parsed line from a Bargefile.
@@ -99,6 +100,9 @@ func Parse(r io.Reader) (*Bargefile, error) {
 			args = strings.Fields(rest)
 
 		case InstrARG:
+			args = []string{rest}
+
+		case InstrLABEL:
 			args = []string{rest}
 
 		default:

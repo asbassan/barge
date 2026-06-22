@@ -119,6 +119,11 @@ func (b *Builder) Build(ctx context.Context, bf *Bargefile, contextDir, outputRe
 			}
 			// If just NAME with no default and not in buildArgs, nothing to do.
 
+		case InstrLABEL:
+			value := substituteArgs(instr.Args[0], state.args)
+			output.Infof("Step %d/N: LABEL %s", step, value)
+			step++
+
 		case InstrWORKDIR:
 			dir := substituteArgs(instr.Args[0], state.args)
 			state.workDir = dir
