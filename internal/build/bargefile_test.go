@@ -133,6 +133,22 @@ ARG MYVAR`,
 				assertInstr(t, bf.Instructions[1], InstrARG, []string{"MYVAR"})
 			},
 		},
+		{
+			name: "LABEL single key=value",
+			input: `FROM base:latest
+LABEL version=1.0`,
+			check: func(t *testing.T, bf *Bargefile) {
+				assertInstr(t, bf.Instructions[1], InstrLABEL, []string{"version=1.0"})
+			},
+		},
+		{
+			name: "LABEL multiple key=value pairs",
+			input: `FROM base:latest
+LABEL version=1.0 maintainer=team`,
+			check: func(t *testing.T, bf *Bargefile) {
+				assertInstr(t, bf.Instructions[1], InstrLABEL, []string{"version=1.0 maintainer=team"})
+			},
+		},
 	}
 
 	for _, tc := range cases {
